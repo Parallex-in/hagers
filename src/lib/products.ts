@@ -1,3 +1,5 @@
+import { SHOPIFY_ENABLED, SHOPIFY_VARIANTS } from "@/lib/shopify";
+
 export type Category = "t-shirts" | "hoodies" | "pants";
 export type Size = "XS" | "S" | "M" | "L" | "XL" | "2XL";
 
@@ -225,6 +227,15 @@ export const PRODUCTS: Product[] = [
     pairsWith: ["tee-white", "hoodie-black"],
   },
 ];
+
+// When Shopify checkout is live, Shopify is the price authority — overlay its
+// prices so the displayed number matches what checkout actually charges.
+if (SHOPIFY_ENABLED) {
+  for (const p of PRODUCTS) {
+    const entry = SHOPIFY_VARIANTS[p.id];
+    if (entry) p.price = entry.price;
+  }
+}
 
 export function getProduct(id: string) {
   return PRODUCTS.find((p) => p.id === id);

@@ -5,18 +5,12 @@ import Link from "next/link";
 import { ProductVisual } from "@/components/product-visual";
 import { useCart } from "@/lib/cart";
 import { formatINR, getProduct } from "@/lib/products";
-
-const RAZORPAY_KEY = process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID;
-
-declare global {
-  interface Window {
-    Razorpay?: new (options: Record<string, unknown>) => { open: () => void };
-  }
-}
+import { SHOPIFY_ENABLED, createCheckout } from "@/lib/shopify";
 
 export default function CartPage() {
-  const { items, remove, setQty, clear, total } = useCart();
-  const [paidId, setPaidId] = useState<string | null>(null);
+  const { items, remove, setQty, total } = useCart();
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
   const lines = items
     .map((i) => {
@@ -26,48 +20,18 @@ export default function CartPage() {
     .filter(Boolean);
   const summary = [...lines, `Total: ${formatINR(total)}`].join("\n");
 
-  // ponytail: client-only Razorpay (no order_id / signature verification) — add a
-  // server order-creation endpoint when the backend exists.
-  const payWithRazorpay = () => {
-    const launch = () => {
-      new window.Razorpay!({
-        key: RAZORPAY_KEY,
-        amount: Math.round(total * 100),
-        currency: "INR",
-        name: "Hagers",
-        description: `${items.reduce((n, i) => n + i.qty, 0)} items`,
-        notes: { order: summary.slice(0, 500) },
-        theme: { color: "#141414" },
-        handler: (res: { razorpay_payment_id: string }) => {
-          setPaidId(res.razorpay_payment_id);
-          clear();
-        },
-      }).open();
-    };
-    if (window.Razorpay) return launch();
-    const s = document.createElement("script");
-    s.src = "https://checkout.razorpay.com/v1/checkout.js";
-    s.onload = launch;
-    document.body.appendChild(s);
+  // The cart lives in localStorage until here; Shopify owns checkout, payment
+  // and the order confirmation, so there is no local "order placed" state.
+  const checkout = async () => {
+    setBusy(true);
+    setError(null);
+    try {
+      window.location.href = await createCheckout(items);
+    } catch (e) {
+      setError(e instanceof Error ? e.message : "Checkout is unavailable right now.");
+      setBusy(false);
+    }
   };
-
-  if (paidId) {
-    return (
-      <div className="mx-auto max-w-2xl px-5 py-24 text-center">
-        <p className="text-xs uppercase tracking-[0.3em] text-muted-foreground">Order placed</p>
-        <h1 className="mt-4 text-3xl font-semibold tracking-[-0.02em]">Payment received.</h1>
-        <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
-          Reference {paidId}. We&rsquo;ll confirm your order and delivery details by email.
-        </p>
-        <Link
-          href="/t-shirts"
-          className="mt-10 inline-block bg-foreground px-8 py-3.5 text-xs font-medium uppercase tracking-[0.2em] text-background"
-        >
-          Back to the shop
-        </Link>
-      </div>
-    );
-  }
 
   if (items.length === 0) {
     return (
@@ -144,13 +108,21 @@ export default function CartPage() {
       </div>
 
       <div className="mt-10 max-w-md">
-        {RAZORPAY_KEY ? (
-          <button
-            onClick={payWithRazorpay}
-            className="w-full bg-foreground px-8 py-4 text-xs font-medium uppercase tracking-[0.2em] text-background transition-opacity hover:opacity-85"
-          >
-            Pay {formatINR(total)}
-          </button>
+        {SHOPIFY_ENABLED ? (
+          <>
+            <button
+              onClick={checkout}
+              disabled={busy}
+              className="w-full bg-foreground px-8 py-4 text-xs font-medium uppercase tracking-[0.2em] text-background transition-opacity hover:opacity-85 disabled:opacity-50"
+            >
+              {busy ? "Taking you to checkout…" : `Checkout · ${formatINR(total)}`}
+            </button>
+            {error && (
+              <p role="alert" className="mt-4 text-sm leading-relaxed text-destructive">
+                {error} Reach us on Instagram and we&rsquo;ll take the order by hand.
+              </p>
+            )}
+          </>
         ) : (
           <div className="border border-border bg-card p-6">
             <p className="text-sm leading-relaxed text-muted-foreground">
