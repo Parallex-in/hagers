@@ -1,0 +1,10 @@
+services:
+  hagers:
+    build: .
+    image: hagers:latest
+    container_name: hagers
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:3202:3200" # nginx upstream once the client's domain exists
+    env_file: .env.local
+    mem_limit: 512m
