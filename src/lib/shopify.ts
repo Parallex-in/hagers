@@ -51,11 +51,13 @@ export const SHOPIFY_VARIANTS: Record<string, ShopifyEntry> = {
       L: V + "52300721586466", XL: V + "52300721553698", "2XL": V + "52300721520930",
     },
   },
-  // our "Navy Blue" vs Shopify "PearlBlue" — matched by elimination (4 tees ↔ 4 tees)
+  // Confirmed 2026-08-10, not by elimination: the Storefront image on his
+  // "Pearl Blue" listing is byte-for-byte the same navy studio shot we ship as
+  // tee-navy.jpg. Same garment, he just named it oddly in his admin. Our
+  // display name stays "Navy Blue" — it's what the photo actually is.
   "tee-navy": {
     handle: "heavyweight-pearl-blue-oversized-crewneck-t-shirt",
     price: 799,
-    unconfirmed: true,
     variants: {
       XS: V + "52300720734498", S: V + "52300720701730", M: V + "52300720668962",
       L: V + "52300720636194", XL: V + "52300720603426", "2XL": V + "52300720570658",
@@ -85,12 +87,12 @@ export const SHOPIFY_VARIANTS: Record<string, ShopifyEntry> = {
       L: V + "52300638159138", XL: V + "52300638126370", "2XL": V + "52300638093602",
     },
   },
-  // our "Aqua Green" vs Shopify "White" — matched by elimination. Shipping this
-  // unconfirmed would fulfil a white hoodie against an aqua order; checkout refuses.
-  "hoodie-aqua-green": {
+  // Confirmed 2026-08-10: his Storefront images for this listing are the same
+  // white-hoodie set he sent us on 08-08/08-10, so the fourth hoodie is White,
+  // not the Aqua Green we had from his 08-04 photo. Catalogue renamed to match.
+  "hoodie-white": {
     handle: "gauge-white-oversized-hoodie",
     price: 1499,
-    unconfirmed: true,
     variants: {
       XS: V + "52300634095906", S: V + "52300634063138", M: V + "52300634030370",
       L: V + "52300633997602", XL: V + "52300633964834", "2XL": V + "52300633932066",

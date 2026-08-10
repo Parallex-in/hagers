@@ -157,21 +157,24 @@ export const PRODUCTS: Product[] = [
     pairsWith: ["tee-black", "pants-black"],
   },
   {
-    id: "hoodie-aqua-green",
-    name: "Oversized Hoodie — Aqua Green",
+    // Was "Aqua Green" off the client's 2026-08-04 photo. His Shopify catalogue
+    // lists this fourth hoodie as White and his 08-08/08-10 imagery is white, so
+    // the mint photo was the odd one out. Old id redirects in next.config.ts.
+    id: "hoodie-white",
+    name: "Oversized Hoodie — White",
     category: "hoodies",
-    colorway: "Aqua Green",
-    swatch: "#8fb3a6",
+    colorway: "White",
+    swatch: "#f3f2ef",
     darkSwatch: false,
     style: "oversized · brushed fleece",
     price: 2499,
-    image: "/images/products/hoodie-aqua-green.jpg",
+    image: "/images/products/hoodie-white.jpg",
     gallery: [
-      "/images/products/hoodie-aqua-green-2.jpg",
-      "/images/products/hoodie-aqua-green-3.jpg",
-      "/images/products/hoodie-aqua-green-4.jpg",
+      "/images/products/hoodie-white-2.jpg",
+      "/images/products/hoodie-white-3.jpg",
+      "/images/products/hoodie-white-4.jpg",
     ],
-    description: "A cool aqua green with a grey cast. Quiet enough to wear with everything in the range.",
+    description: "Clean white brushed fleece. Quiet enough to wear with everything in the range.",
     pairsWith: ["tee-black", "pants-black"],
   },
   {
