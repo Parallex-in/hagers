@@ -40,11 +40,29 @@ export function HomeHero() {
         </Link>
       </div>
 
-      <h1
-        className="rise absolute bottom-[3vh] left-1/2 w-max -translate-x-1/2 whitespace-nowrap font-light uppercase leading-[0.85] tracking-[-0.01em] text-background"
-        style={{ fontSize: "15.5vw", animationDelay: "120ms" }}
-      >
-        Quiet Luxury
+      <h1 className="rise absolute inset-x-0 bottom-[3vh] px-[3vw]" style={{ animationDelay: "120ms" }}>
+        <span className="sr-only">Quiet Luxury</span>
+        {/* Drawn as SVG so it fits the viewport exactly instead of approximately.
+            A vw font-size is a guess — it depends on the font's advance widths,
+            so it overflows on one screen and leaves a gap on another. Here the
+            viewBox scales to the container and textLength pins the word to 980
+            of 1000 units, so the line spans the screen edge-to-edge at every
+            width, phone included, and never runs off it. */}
+        <svg viewBox="0 0 1000 132" className="w-full" role="presentation" aria-hidden="true">
+          <text
+            x="500"
+            y="108"
+            textAnchor="middle"
+            textLength="980"
+            lengthAdjust="spacing"
+            fontSize="120"
+            fontWeight="300"
+            fill="currentColor"
+            className="fill-background"
+          >
+            QUIET LUXURY
+          </text>
+        </svg>
       </h1>
     </section>
   );
