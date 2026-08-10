@@ -2,45 +2,41 @@
 
 import { useState } from "react";
 import type { Product } from "@/lib/products";
+import { SHOP_EMAIL, composeMail } from "@/lib/mailto";
 
 /**
  * "Ask a question" box on the PDP — the client's ask (2026-08-06), the amazon
  * seller-question pattern.
  *
- * Posts to the existing /api/contact route rather than adding a second mail
- * path: it already sends the customer a receipt and the shop a copy, with the
- * header-injection guards in place. The only difference here is that the
- * product is stamped into the message body, so a question that arrives at
- * hagers.shop@gmail.com says which piece it is about.
+ * Shares the mailto path with the contact form rather than adding a second one.
+ * The product is stamped into the subject, so a question landing in the shop's
+ * inbox says which piece it is about.
  */
 export function AskQuestion({ product }: { product: Product }) {
-  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
+  const [status, setStatus] = useState<"idle" | "sent">("idle");
 
-  async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
+  function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    const form = new FormData(e.currentTarget);
-    setStatus("sending");
-    try {
-      const res = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          name: form.get("name"),
-          email: form.get("email"),
-          message: `Question about ${product.name} (${product.id}):\n\n${form.get("message")}`,
-        }),
-      });
-      setStatus(res.ok ? "sent" : "error");
-    } catch {
-      setStatus("error");
-    }
+    const d = new FormData(e.currentTarget);
+    window.location.href = composeMail({
+      subject: `Question about ${product.name}`,
+      name: String(d.get("name")),
+      email: String(d.get("email")),
+      message: String(d.get("message")),
+    });
+    setStatus("sent");
   }
 
   if (status === "sent") {
     return (
       <div className="mt-10 border border-border bg-secondary/40 p-6">
         <p className="text-sm">
-          Thanks — your question is with us. We&rsquo;ll reply by email, usually within a day.
+          Your mail app should have opened — send it from there and we&rsquo;ll reply, usually
+          within a day. If nothing opened, write to{" "}
+          <a href={`mailto:${SHOP_EMAIL}`} className="underline underline-offset-4">
+            {SHOP_EMAIL}
+          </a>
+          .
         </p>
       </div>
     );
@@ -76,16 +72,10 @@ export function AskQuestion({ product }: { product: Product }) {
       />
       <button
         type="submit"
-        disabled={status === "sending"}
-        className="mt-4 bg-foreground px-8 py-3 text-xs font-medium uppercase tracking-[0.2em] text-background transition-opacity hover:opacity-85 disabled:opacity-50"
+        className="mt-4 bg-foreground px-8 py-3 text-xs font-medium uppercase tracking-[0.2em] text-background transition-opacity hover:opacity-85"
       >
-        {status === "sending" ? "Sending…" : "Send question"}
+        Send question
       </button>
-      {status === "error" && (
-        <p className="mt-3 text-sm text-muted-foreground">
-          That didn&rsquo;t send. Email us at hagers.shop@gmail.com and we&rsquo;ll pick it up.
-        </p>
-      )}
     </form>
   );
 }
