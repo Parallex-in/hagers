@@ -7,22 +7,28 @@ export const metadata: Metadata = {
 };
 
 /*
- * NOTE: shipping rates, delivery windows, and the exchange policy below are
- * sensible DRAFT defaults — pending confirmation from the client before launch.
+ * Delivery window and the no-returns policy confirmed by the client 2026-08-10.
+ * They replaced the draft defaults this page shipped with (5–7 days, 7-day
+ * returns), which were ours, not his.
+ *
+ * Shipping cost is read off the live store, not invented: his Shopify has one
+ * rate, "Standard" at ₹0, verified against an Indian address. If he ever adds a
+ * paid rate, this line has to change with it — the number here and the number
+ * at checkout must agree.
  */
 
 const FAQS: [string, string][] = [
   [
     "Where do you deliver?",
-    "Across India. Orders are dispatched from our warehouse within 48 hours and typically arrive in 5–7 working days, depending on your pincode.",
+    "Across India. Orders typically arrive in 5–10 business days, depending on your pincode.",
   ],
   [
     "What does shipping cost?",
-    "₹99 flat. Free on orders above ₹1,999.",
+    "Nothing — shipping is free on every order, anywhere in India.",
   ],
   [
-    "Can I return or exchange a piece?",
-    "Yes — within 7 days of delivery, as long as it's unworn, unwashed, and has its tags. Size exchanges are free; write to us and we'll arrange pickup.",
+    "Can I return a piece?",
+    "No. Pieces aren't returnable once delivered, so please check the size guide before ordering — it has exact garment measurements. If your order arrives damaged or isn't what you ordered, write to hagers.shop@gmail.com and we'll put it right.",
   ],
   [
     "How do I get the right size?",
@@ -33,8 +39,8 @@ const FAQS: [string, string][] = [
     "Cold wash, inside out, no tumble dry. The care page covers each fabric in detail.",
   ],
   [
-    "I ordered by email or Instagram — how do I pay?",
-    "We'll confirm your order and share payment details directly. Online checkout is coming soon.",
+    "How do I pay?",
+    "Checkout is online and secure — card and UPI, handled by Shopify. You'll get an order confirmation by email as soon as it goes through.",
   ],
 ];
 
@@ -47,8 +53,8 @@ export default function ShippingReturnsPage() {
       </h1>
       <p className="mt-6 max-w-xl text-[15px] leading-relaxed text-muted-foreground">
         Every order is packed with the same care the pieces are made with. The short
-        version: India-wide delivery in 5–7 working days, and an easy 7-day exchange
-        if the fit isn&rsquo;t right.
+        version: free India-wide delivery in 5&ndash;10 business days. Pieces aren&rsquo;t
+        returnable, so check the size guide before you order.
       </p>
 
       <div className="mt-12 divide-y divide-border border-y border-border">

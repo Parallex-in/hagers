@@ -84,7 +84,7 @@ export default async function ProductPage({ params }: { params: Promise<{ id: st
                 <span aria-hidden="true" className="shrink-0 text-muted-foreground transition-transform duration-300 group-open:rotate-45">+</span>
               </summary>
               <p className="mt-3 text-muted-foreground">
-                India-wide in 5–7 working days · 7-day size exchange —{" "}
+                Free India-wide delivery in 5–10 business days · not returnable —{" "}
                 <Link href="/shipping-returns" className="underline underline-offset-4 hover:text-foreground">details</Link>
               </p>
             </details>
