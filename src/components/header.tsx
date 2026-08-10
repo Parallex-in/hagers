@@ -6,7 +6,13 @@ import { useEffect, useState } from "react";
 import { HgMark } from "@/components/logo";
 import { Sheet, SheetClose, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { useCart } from "@/lib/cart";
-import { CATEGORY_ROUTES, DARK_HERO_ROUTES, HERO_ROUTES, SERVICE_LINKS } from "@/lib/nav";
+import {
+  CATEGORY_ROUTES,
+  DARK_HERO_ROUTES,
+  HERO_ROUTES,
+  SCRIM_HERO_ROUTES,
+  SERVICE_LINKS,
+} from "@/lib/nav";
 
 /**
  * Gucci-pattern top bar: "+ Contact Us" left, stacked monogram + wordmark
@@ -69,7 +75,7 @@ export function Header() {
             was effectively invisible. This scrim guarantees a light bed for the
             ink regardless of the photography behind it, here and on the
             full-bleed home hero. */}
-        {overHero && !darkHero && (
+        {overHero && SCRIM_HERO_ROUTES.includes(pathname) && (
           <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-background/85 via-background/45 to-transparent"

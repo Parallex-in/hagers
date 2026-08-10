@@ -97,8 +97,16 @@ export const PRODUCTS: Product[] = [
     darkSwatch: true,
     style: "oversized · drop-shoulder",
     price: 799,
-    // no gallery: navy is the one colourway with no mockup grid from the client
     image: "/images/products/tee-navy.jpg",
+    // Gallery filled 2026-08-10 from his own Shopify listing, which had six
+    // on-model frames we'd never been sent. Navy was the last colourway with no
+    // worn shots at all.
+    gallery: [
+      "/images/products/tee-navy-2.jpg",
+      "/images/products/tee-navy-3.jpg",
+      "/images/products/tee-navy-4.jpg",
+      "/images/products/tee-navy-5.jpg",
+    ],
     description: "Navy blue, the quiet alternative to black. Heavyweight 260 GSM combed cotton with the same drop-shoulder cut.",
     pairsWith: ["pants-off-white", "hoodie-sky-blue"],
   },

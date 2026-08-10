@@ -2,22 +2,23 @@
 
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
-import { CATEGORY_VIDEOS } from "@/lib/nav";
+import { CATEGORY_HEROES } from "@/lib/nav";
 import type { Category } from "@/lib/products";
 
 /**
- * Full-bleed cinematic banner for a category page — the gucci.com pattern the
- * client referenced (`assets/client-2026-08-04/ref-gucci-category-scroll.png`):
- * a moving banner, then the category name, then the products.
+ * Full-bleed banner for a category page — the gucci.com pattern the client
+ * referenced (`assets/client-2026-08-04/ref-gucci-category-scroll.png`): a
+ * moving banner, then the category name, then the products.
  *
- * Video is safe HERE in a way it was not in the home hero. R2's hero broke
- * because mobile blocks autoplay until a tap and the page had nothing else to
- * show; here the poster frame is a legitimate still banner, so a blocked
- * autoplay degrades instead of failing.
+ * The stock video clips are gone (2026-08-10). He rejected them twice — "this
+ * video looks so randone", "put smth with ppl in it" — because empty drone
+ * footage of a hillside has nobody wearing anything. These are three crops of
+ * the lifestyle frame he sent as his own reference, one per garment, which is
+ * the first version of this banner that shows the product being worn.
  *
- * CONTRAST: cream type over a 0.5 ink scrim. These clips run luma 59-107, and
- * even a 200-luma highlight composites to 110 — 4.7:1 against cream. Typical is
- * 10:1. Don't lighten the scrim.
+ * CONTRAST: cream type over a 0.45 ink scrim. The crops run luma 60-150; a
+ * 150-luma area composites to ~110, which is 4.7:1 against cream. Don't
+ * lighten the scrim further.
  */
 export function CategoryHero({
   category,
@@ -31,24 +32,14 @@ export function CategoryHero({
   const ref = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
   const y = useTransform(scrollYProgress, [0, 1], ["0%", "18%"]);
-  const { src, poster } = CATEGORY_VIDEOS[category];
+  const { image, alt } = CATEGORY_HEROES[category];
 
   return (
     <section ref={ref} className="relative h-[64svh] overflow-hidden bg-foreground md:h-[78svh]">
       <motion.div style={{ y }} className="absolute inset-0 scale-[1.06]">
-        <video
-          className="h-full w-full object-cover"
-          src={src}
-          poster={poster}
-          autoPlay
-          muted
-          loop
-          playsInline
-          preload="metadata"
-          aria-hidden="true"
-        />
+        <img src={image} alt={alt} className="h-full w-full object-cover" />
       </motion.div>
-      <div className="absolute inset-0 bg-foreground/50" />
+      <div className="absolute inset-0 bg-foreground/45" />
       <div className="relative flex h-full flex-col items-center justify-center px-5 text-center text-cream">
         <motion.h1
           initial={{ opacity: 0, y: 24 }}

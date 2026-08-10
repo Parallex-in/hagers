@@ -9,10 +9,24 @@ export const CATEGORY_ROUTES: { slug: Category; label: string }[] = [
 
 /** Cinematic banner per category (R5, gucci.com pattern). Clips are Mixkit
     free-licence, trimmed to 8s / 1440w / ~700KB with a poster frame each. */
-export const CATEGORY_VIDEOS: Record<Category, { src: string; poster: string }> = {
-  "t-shirts": { src: "/videos/env-fabric-web.mp4", poster: "/videos/env-fabric-poster.jpg" },
-  hoodies: { src: "/videos/env-mountain-web.mp4", poster: "/videos/env-mountain-poster.jpg" },
-  pants: { src: "/videos/env-city-web.mp4", poster: "/videos/env-city-poster.jpg" },
+/**
+ * Category banner stills — three crops of the client's own lifestyle frame
+ * (2026-08-10), one framed on each garment. Replaced the stock environment
+ * clips he rejected twice for having no people wearing the product in them.
+ */
+export const CATEGORY_HEROES: Record<Category, { image: string; alt: string }> = {
+  "t-shirts": {
+    image: "/images/hero/cat-t-shirts.jpg",
+    alt: "Two men in oversized Hagers tees on a rocky coastline",
+  },
+  hoodies: {
+    image: "/images/hero/cat-hoodies.jpg",
+    alt: "A Hagers hoodie worn open over a tee, on a rocky coastline",
+  },
+  pants: {
+    image: "/images/hero/cat-pants.jpg",
+    alt: "Relaxed Hagers sweatpants and shorts, seated on a rocky coastline",
+  },
 };
 
 /** per-category fabric tints for the shader panels */
@@ -33,6 +47,16 @@ export const HERO_ROUTES = ["/", "/collections", "/t-shirts", "/hoodies", "/pant
  * these routes the nav goes cream and the scrim is dropped entirely.
  */
 export const DARK_HERO_ROUTES = ["/t-shirts", "/hoodies", "/pants"];
+
+/**
+ * Hero routes that still need the header's light scrim. Home came off this list
+ * on 2026-08-10 — "remove the white shade in topbar in the home" — once its
+ * cover became a photograph. It is not a dark-hero route either: the top band
+ * of that frame is a pale sky, so cream nav would vanish into it. Ink nav on
+ * the sky measures 8:1, so it needs neither the scrim nor cream type.
+ * /collections and /world keep the scrim: their beds are genuinely light.
+ */
+export const SCRIM_HERO_ROUTES = ["/collections", "/world"];
 
 export const SERVICE_LINKS: [string, string][] = [
   ["Size Guide", "/size-guide"],
