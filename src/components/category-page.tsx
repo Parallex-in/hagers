@@ -2,7 +2,7 @@ import Link from "next/link";
 import { CategoryHero } from "@/components/category-hero";
 import { ProductCard } from "@/components/product-card";
 import { CATEGORY_ROUTES } from "@/lib/nav";
-import { PRODUCTS, type Category } from "@/lib/products";
+import { PRODUCTS, formatINR, type Category } from "@/lib/products";
 
 export const CATEGORY_COPY: Record<Category, { line: string; facts: string[] }> = {
   "t-shirts": {
@@ -11,7 +11,6 @@ export const CATEGORY_COPY: Record<Category, { line: string; facts: string[] }> 
       "260 GSM combed cotton",
       "Drop-shoulder, boxy cut",
       "Unisex · XS–2XL",
-      "₹1,099 – 1,199",
     ],
   },
   hoodies: {
@@ -23,7 +22,6 @@ export const CATEGORY_COPY: Record<Category, { line: string; facts: string[] }> 
       "Heavyweight brushed fleece",
       "Boxy cut, ribbed cuff and hem",
       "Unisex · S–2XL",
-      "₹2,499",
     ],
   },
   pants: {
@@ -32,7 +30,6 @@ export const CATEGORY_COPY: Record<Category, { line: string; facts: string[] }> 
       "Brushed fleece, drawcord waist",
       "Relaxed & tapered cut",
       "Unisex · S–XL",
-      "₹1,899",
     ],
   },
 };
@@ -49,6 +46,12 @@ export function CategoryPage({ category }: { category: Category }) {
   const { label } = CATEGORY_ROUTES.find((c) => c.slug === category)!;
   const { line, facts } = CATEGORY_COPY[category];
   const items = PRODUCTS.filter((p) => p.category === category);
+  // Derived, never typed in. These read out as a price the customer will be
+  // charged, so a hardcoded range goes stale the moment the catalogue moves —
+  // which is exactly what happened when the client's real prices landed.
+  const lo = Math.min(...items.map((p) => p.price));
+  const hi = Math.max(...items.map((p) => p.price));
+  const priceFact = lo === hi ? formatINR(lo) : `${formatINR(lo)} – ${formatINR(hi)}`;
   const others = CATEGORY_ROUTES.filter((c) => c.slug !== category);
 
   return (
@@ -80,7 +83,7 @@ export function CategoryPage({ category }: { category: Category }) {
 
       <section className="border-y border-border bg-secondary/50">
         <div className="mx-auto grid max-w-6xl gap-6 px-5 py-12 sm:grid-cols-2 md:grid-cols-4 md:py-16">
-          {facts.map((f) => (
+          {[...facts, priceFact].map((f) => (
             <p key={f} className="text-[13px] uppercase tracking-[0.14em] text-muted-foreground">
               {f}
             </p>

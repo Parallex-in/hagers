@@ -64,7 +64,7 @@ export default async function OpengraphImage() {
           Quiet luxury. Built for the everyday.
         </div>
         <div style={{ fontSize: 28, color: "#6B6E4F", display: "flex" }}>
-          Oversized essentials · Unisex · ₹1,099–2,499
+          Oversized essentials · Unisex · ₹799–1,499
         </div>
       </div>
     ),

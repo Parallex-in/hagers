@@ -17,7 +17,7 @@ const VALUES: [string, string][] = [
   // sweatpants get no figure rather than an invented one.
   ["260 GSM", "The tees are 260 GSM combed cotton — close to double the 140 GSM most basics are cut from. You feel it the first time you pick one up."],
   ["Premium fabric", "Heavyweight combed cotton and brushed fleece — chosen for drape and durability, not for a label."],
-  ["Fair price", "₹1,099–2,499. Luxury-level make, priced for students and young professionals."],
+  ["Fair price", "₹799–1,499. Luxury-level make, priced for students and young professionals."],
 ];
 
 const rise = {
