@@ -6,15 +6,15 @@ import { PRODUCTS, formatINR, type Category } from "@/lib/products";
 
 export const CATEGORY_COPY: Record<Category, { line: string; facts: string[] }> = {
   "t-shirts": {
-    line: "260 GSM cotton, cut oversized. The piece everything else is built on.",
+    line: "240 GSM cotton, cut oversized. The piece everything else is built on.",
     facts: [
-      "260 GSM combed cotton",
+      "240 GSM combed cotton",
       "Drop-shoulder, boxy cut",
       "Unisex · XS–2XL",
     ],
   },
   hoodies: {
-    // NB: the client confirmed 260 GSM for the tees (his comparison was against
+    // NB: the client confirmed 240 GSM for the tees (his comparison was against
     // 140 GSM, a t-shirt weight). He has not given a fleece weight, so no GSM
     // figure is claimed here rather than inventing one for a live shop.
     line: "Brushed fleece with real structure. Warmth, without the noise.",

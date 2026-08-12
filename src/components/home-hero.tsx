@@ -40,7 +40,15 @@ export function HomeHero() {
         </Link>
       </div>
 
-      <h1 className="rise absolute inset-x-0 bottom-[3vh] px-[3vw]" style={{ animationDelay: "120ms" }}>
+      {/* pointer-events-none is load-bearing: the svg's box is the full width of
+          the viewport and tall enough to reach the CTA above it, so without this
+          it swallows clicks on "Explore the collections" — the client hit exactly
+          that ("when you go below the button you can't click it properly because
+          of the big text below", 2026-08-11). The h1 has nothing clickable in it. */}
+      <h1
+        className="rise pointer-events-none absolute inset-x-0 bottom-[3vh] px-[3vw]"
+        style={{ animationDelay: "120ms" }}
+      >
         <span className="sr-only">Quiet Luxury</span>
         {/* Drawn as SVG so it fits the viewport exactly instead of approximately.
             A vw font-size is a guess — it depends on the font's advance widths,

@@ -47,7 +47,7 @@ export const PRODUCTS: Product[] = [
       "/images/products/tee-black-4.jpg",
       "/images/products/tee-black-5.jpg",
     ],
-    description: "The one you'll reach for daily. Heavyweight 260 GSM combed cotton in a deep black, cut boxy with drop shoulders and a collar that keeps its shape.",
+    description: "The one you'll reach for daily. Heavyweight 240 GSM combed cotton in a deep black, cut boxy with drop shoulders and a collar that keeps its shape.",
     pairsWith: ["pants-black", "hoodie-black"],
   },
   {
@@ -67,7 +67,7 @@ export const PRODUCTS: Product[] = [
       "/images/products/tee-brown-5.jpg",
       "/images/products/tee-brown-6.jpg",
     ],
-    description: "A deep chocolate brown that reads expensive without trying. Heavyweight 260 GSM combed cotton, same oversized cut — warm against sand, stone and black.",
+    description: "A deep chocolate brown that reads expensive without trying. Heavyweight 240 GSM combed cotton, same oversized cut — warm against sand, stone and black.",
     pairsWith: ["pants-brown", "hoodie-dark-green"],
   },
   {
@@ -87,7 +87,7 @@ export const PRODUCTS: Product[] = [
       "/images/products/tee-white-5.jpg",
       "/images/products/tee-white-6.jpg",
     ],
-    description: "The hardest colour to get right. Heavyweight 260 GSM combed cotton, dense enough to hold its shape and opaque enough to wear on its own.",
+    description: "The hardest colour to get right. Heavyweight 240 GSM combed cotton, dense enough to hold its shape and opaque enough to wear on its own.",
     pairsWith: ["pants-slate-grey", "hoodie-black"],
   },
   {
@@ -110,7 +110,7 @@ export const PRODUCTS: Product[] = [
       "/images/products/tee-navy-5.jpg",
       "/images/products/tee-navy-6.jpg",
     ],
-    description: "Navy blue, the quiet alternative to black. Heavyweight 260 GSM combed cotton with the same drop-shoulder cut.",
+    description: "Navy blue, the quiet alternative to black. Heavyweight 240 GSM combed cotton with the same drop-shoulder cut.",
     pairsWith: ["pants-off-white", "hoodie-sky-blue"],
   },
   {
