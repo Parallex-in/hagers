@@ -1,14 +1,9 @@
-import { HomeBands } from "@/components/home-bands";
 import { HomeHero } from "@/components/home-hero";
 
-// Cover, then a band per category. The bands went away on 2026-08-05 at the
-// client's request ("only want this much like in the image for hompage") and
-// came back on 08-11 when he asked for his own homepage images to be placed.
+// Home = cover only. The client has now said this twice — 2026-08-05 ("only want
+// this much like in the image for hompage") and again on 08-11 after a band
+// experiment: "I meant a picture for that, not changing the whole homepage".
+// His category images belong on the category pages, not here.
 export default function Home() {
-  return (
-    <>
-      <HomeHero />
-      <HomeBands />
-    </>
-  );
+  return <HomeHero />;
 }

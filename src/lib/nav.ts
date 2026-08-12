@@ -10,18 +10,26 @@ export const CATEGORY_ROUTES: { slug: Category; label: string }[] = [
 /** Cinematic banner per category (R5, gucci.com pattern). Clips are Mixkit
     free-licence, trimmed to 8s / 1440w / ~700KB with a poster frame each. */
 /**
- * Category banner stills — three crops of the client's own lifestyle frame
- * (2026-08-10), one framed on each garment. Replaced the stock environment
- * clips he rejected twice for having no people wearing the product in them.
+ * Category banner stills. Tees and hoodies are the images the client shot for
+ * these pages — "when you click Explore the collection, then you'll click for the
+ * T-shirt, the T-shirt page will pop up, and I meant a picture for that"
+ * (2026-08-11). The watermark plate was trimmed off the bottom of the tee file.
+ *
+ * Sweatpants is still a crop of his coast frame: the sweatpants file he sent is a
+ * mockup of a whole page, with our header and the word SWEATPANTS baked across
+ * the models, so it cannot be used until he re-exports it without text.
+ *
+ * These replaced the stock environment clips he rejected twice for having nobody
+ * wearing the product in them.
  */
 export const CATEGORY_HEROES: Record<Category, { image: string; alt: string }> = {
   "t-shirts": {
     image: "/images/hero/cat-t-shirts.jpg",
-    alt: "Two men in oversized Hagers tees on a rocky coastline",
+    alt: "Two people in Hagers oversized tees against a textured wall",
   },
   hoodies: {
     image: "/images/hero/cat-hoodies.jpg",
-    alt: "A Hagers hoodie worn open over a tee, on a rocky coastline",
+    alt: "Two people in black Hagers hoodies against a concrete wall",
   },
   pants: {
     image: "/images/hero/cat-pants.jpg",
