@@ -4,6 +4,7 @@ import "./globals.css";
 import { CartProvider } from "@/lib/cart";
 import { Header } from "@/components/header";
 import { SiteShell } from "@/components/site-shell";
+import { SITE_URL } from "@/lib/site";
 
 const archivo = Archivo({
   variable: "--font-sans",
@@ -21,7 +22,7 @@ const SITE_DESCRIPTION =
   "Premium oversized essentials — heavyweight fabrics, clean silhouettes, no loud logos. Unisex, XS to 2XL.";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://hagers.rxventures.in"),
+  metadataBase: new URL(SITE_URL),
   title: {
     default: "Hagers — Quiet Luxury. Built for the Everyday.",
     template: "%s — Hagers",

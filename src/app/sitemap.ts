@@ -1,8 +1,8 @@
 import type { MetadataRoute } from "next";
 import { PRODUCTS } from "@/lib/products";
+import { SITE_URL } from "@/lib/site";
 
-// Pilot URL; move to the client's own domain (likely hagers.shop) when they register one
-const BASE_URL = "https://hagers.rxventures.in";
+const BASE_URL = SITE_URL;
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const lastModified = new Date();
